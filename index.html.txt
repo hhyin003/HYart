@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HY Studio</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#0b0d14;
+  color:white;
+}
+
+header{
+  padding:20px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#7dd3fc,#a78bfa);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.section{
+  padding:40px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.card{
+  background:#141824;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:none;
+}
+
+button{
+  background:linear-gradient(90deg,#7dd3fc,#a78bfa);
+  border:none;
+  padding:12px;
+  border-radius:30px;
+  font-weight:bold;
+  width:100%;
+  cursor:pointer;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>HY Studio</header>
+
+<div class="section">
+  <h2>Pricing</h2>
+
+  <div class="card">
+    <strong>Pet Portrait</strong><br>
+    $75 per face (shipping not included)
+  </div>
+
+  <div class="card">
+    <strong>Human Portrait</strong><br>
+    $150 per face (shipping not included)
+  </div>
+</div>
+
+<div class="section">
+  <h2>Commission Checkout</h2>
+
+  <div class="card">
+    <label>Type</label>
+    <select id="type">
+      <option value="pet">Pet Portrait ($75/face)</option>
+      <option value="human">Human Portrait ($150/face)</option>
+    </select>
+
+    <label>Number of Faces</label>
+    <input type="number" id="faces" value="1" min="1">
+
+    <label>Shipping ($)</label>
+    <input type="number" id="shipping" value="12">
+
+    <h3>Total: $<span id="total">87</span></h3>
+
+    <button onclick="payVenmo()">Pay with Venmo</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Gallery</h2>
+
+  <div class="gallery">
+    <!-- Replace these images later -->
+    <img src="https://picsum.photos/600/400?1">
+    <img src="https://picsum.photos/600/400?2">
+    <img src="https://picsum.photos/600/400?3">
+  </div>
+</div>
+
+<script>
+const VENMO_USERNAME = "YOUR_VENMO_USERNAME"; // CHANGE THIS
+
+function calculate(){
+  const type = document.getElementById("type").value;
+  const faces = parseInt(document.getElementById("faces").value);
+  const shipping = parseFloat(document.getElementById("shipping").value);
+
+  const rate = type === "human" ? 150 : 75;
+  const total = faces * rate + shipping;
+
+  document.getElementById("total").innerText = total.toFixed(2);
+}
+
+document.getElementById("type").addEventListener("input", calculate);
+document.getElementById("faces").addEventListener("input", calculate);
+document.getElementById("shipping").addEventListener("input", calculate);
+
+function payVenmo(){
+  if(VENMO_USERNAME === "YOUR_VENMO_USERNAME"){
+    alert("Please set your Venmo username inside the code.");
+    return;
+  }
+
+  const total = document.getElementById("total").innerText;
+  const note = encodeURIComponent("HY Studio Commission Payment");
+
+  const link = "https://venmo.com/" + VENMO_USERNAME + "?txn=pay&amount=" + total + "&note=" + note;
+
+  window.open(link, "_blank");
+}
+
+calculate();
+</script>
+
+</body>
+</html>
